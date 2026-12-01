@@ -1,0 +1,26 @@
+title: Encoded PowerShell Command
+id: aa711972-d8d8-4c1d-8e39-0d754d64baa2
+status: test
+description: Detects PowerShell launched with an -EncodedCommand (-enc / -e) argument, a common obfuscation technique used to hide malicious commands.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        EventID: 4104
+        ScriptBlockText|contains:
+            - '-EncodedCommand'
+            - '-enc '
+            - 'FromBase64String'
+    condition: selection
+falsepositives:
+    - Legitimate configuration-management tools that encode commands; some software installers.
+level: high
+tags:
+    - attack.execution
+    - attack.t1059.001

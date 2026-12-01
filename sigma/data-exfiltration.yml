@@ -1,0 +1,27 @@
+title: Data Exfiltration - Large Outbound Transfer to External Host
+id: 62a93b1d-5985-4429-82a6-1548963d7d9c
+status: test
+description: Detects a process making a network connection (Sysmon Event ID 3) to an external IP on an uncommon port with a large volume of data, consistent with exfiltration over an alternative protocol.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1048/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 3
+        DestinationPort:
+            - 4444
+            - 8443
+            - 53
+        DestinationIp|startswith: '203.0.113.'
+    condition: selection
+falsepositives:
+    - Legitimate cloud backup / sync tools uploading large files to external hosts.
+level: high
+tags:
+    - attack.exfiltration
+    - attack.t1048

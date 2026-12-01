@@ -1,0 +1,30 @@
+title: Unusual Process Execution - Command Shell from Office Application
+id: 9e1f2d80-9253-47a8-9d10-6b76e035818d
+status: test
+description: Detects cmd.exe or powershell.exe spawned as a child of a Microsoft Office application, a classic macro / document-exploit pattern.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1059/003/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 1
+        ParentImage|endswith:
+            - '\WINWORD.EXE'
+            - '\EXCEL.EXE'
+            - '\POWERPNT.EXE'
+            - '\OUTLOOK.EXE'
+        Image|endswith:
+            - '\cmd.exe'
+            - '\powershell.exe'
+    condition: selection
+falsepositives:
+    - Legitimate Office macros or add-ins that shell out to the command line (rare; investigate).
+level: high
+tags:
+    - attack.execution
+    - attack.t1059.003

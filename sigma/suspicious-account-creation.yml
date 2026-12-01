@@ -1,0 +1,24 @@
+title: Suspicious Account Creation
+id: 5230020c-8888-486c-8bc1-b5e1a79ecba7
+status: test
+description: Detects creation of a new local user account (Event ID 4720) outside change windows, or an account added to a privileged group (Event ID 4732).
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1136/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID:
+            - 4720
+            - 4732
+    condition: selection
+falsepositives:
+    - Legitimate IT onboarding and helpdesk account provisioning.
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1136

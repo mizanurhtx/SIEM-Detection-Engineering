@@ -1,0 +1,29 @@
+title: Suspicious PowerShell Execution
+id: 488ee438-1a38-401f-a657-6c131d421c96
+status: test
+description: Detects PowerShell execution with commonly abused flags such as -ExecutionPolicy Bypass, -NoProfile, -WindowStyle Hidden, or -NonInteractive.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1059/001/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: powershell
+detection:
+    selection:
+        EventID:
+            - 4104
+            - 4103
+        ScriptBlockText|contains:
+            - '-ExecutionPolicy Bypass'
+            - '-WindowStyle Hidden'
+            - '-NoProfile'
+            - '-NonInteractive'
+    condition: selection
+falsepositives:
+    - Administrators running automation scripts with bypass flags; legitimate deployment tooling.
+level: medium
+tags:
+    - attack.execution
+    - attack.t1059.001

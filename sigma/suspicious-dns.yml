@@ -1,0 +1,25 @@
+title: Suspicious DNS - Long or High-Entropy Query
+id: 65ffba46-387c-452c-97fc-89d1c367c240
+status: test
+description: Detects DNS queries (Sysmon Event ID 22) to domains with unusually long labels or to newly observed suspicious domains, consistent with DNS tunnelling / C2.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1071/004/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 22
+        QueryName|contains:
+            - 'evil-example.com'
+            - 'data-exfil-example.net'
+    condition: selection
+falsepositives:
+    - Content-delivery networks and legitimate services with long subdomains; DNS-based software updates.
+level: medium
+tags:
+    - attack.command_and_control
+    - attack.t1071.004

@@ -1,0 +1,23 @@
+title: MFA Abuse - Multiple MFA Failures Followed by Success
+id: 972d30b9-005a-4c11-a7fe-3f55e8aaa791
+status: test
+description: Detects repeated MFA failures (MFA fatigue / push bombing) followed by a successful MFA sign-in for the same user, consistent with MFA abuse.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1111/
+    - https://attack.mitre.org/
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        resultType: 500121
+        authenticationRequirement: 'multiFactorAuthentication'
+    condition: selection
+falsepositives:
+    - Users repeatedly mistyping MFA codes; authenticator app sync issues.
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1111

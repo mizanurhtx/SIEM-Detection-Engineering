@@ -1,0 +1,26 @@
+title: Lateral Movement - Remote Service / SMB Admin Share
+id: 5db59ac8-58f6-4352-a9f7-147c4679733a
+status: test
+description: Detects network logons (Event ID 4624, Logon Type 3) to administrative shares such as ADMIN$ or C$, or use of PsExec-style service creation, consistent with lateral movement.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1021/001/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4624
+        LogonType: 3
+        ShareName|contains:
+            - 'ADMIN$'
+            - 'C$'
+    condition: selection
+falsepositives:
+    - Administrators using admin shares for legitimate remote management; backup agents.
+level: high
+tags:
+    - attack.lateral_movement
+    - attack.t1021.001

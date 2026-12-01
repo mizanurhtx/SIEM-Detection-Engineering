@@ -1,0 +1,9 @@
+# LogScale query — sigma/lateral-movement.yml — Network logon to ADMIN$ / C$ (T1021.001)
+# Status: Generic SIEM / illustrative — verify against your LogScale tenant (not executed; no tenant available)
+
+// Generic SIEM / illustrative — verify against your LogScale tenant
+// Source: sigma/lateral-movement.yml (T1021.001)
+// Intent: Event ID 4624 Logon Type 3 to an administrative share.
+EventID=4624
+| LogonType=3
+| ShareName=/.*(ADMIN\$|C\$).*/

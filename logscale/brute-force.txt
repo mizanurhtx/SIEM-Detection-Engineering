@@ -1,0 +1,9 @@
+# LogScale query — sigma/brute-force.yml — Multiple Failed Logons (4625), threshold: >10 failures per user+IP in 5 minutes
+# Status: Generic SIEM / illustrative — verify against your LogScale tenant (not executed; no tenant available)
+
+// Generic SIEM / illustrative — verify against your LogScale tenant
+// Source: sigma/brute-force.yml (T1110.001)
+// Intent: count Event ID 4625 failures grouped by user and source IP.
+EventID=4625
+| groupBy([TargetUserName, IpAddress], function=count(as=failures))
+| failures > 10

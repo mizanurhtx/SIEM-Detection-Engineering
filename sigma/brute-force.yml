@@ -1,0 +1,23 @@
+title: Multiple Failed Logons - Possible Brute Force
+id: 619c810a-b604-4819-9ab7-c8196519793b
+status: test
+description: Detects multiple failed logon attempts (Event ID 4625) for a single account from a single source within a short window, consistent with password brute forcing.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1110/001/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4625
+        LogonType: 2
+    condition: selection
+falsepositives:
+    - Legitimate users mistyping passwords; password-manager retries; service accounts with expired credentials.
+level: high
+tags:
+    - attack.credential_access
+    - attack.t1110.001

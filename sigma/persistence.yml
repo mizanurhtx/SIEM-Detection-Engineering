@@ -1,0 +1,29 @@
+title: Persistence via Registry Run Key
+id: f64cd9f4-acad-4474-80e0-7ae77d343716
+status: test
+description: Detects modification of a Registry Run / RunOnce key (Sysmon Event ID 13) pointing to an executable in a user-writable or temporary location.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1547/001/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID: 13
+        TargetObject|contains:
+            - '\CurrentVersion\Run'
+            - '\CurrentVersion\RunOnce'
+        Details|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - '.exe'
+    condition: selection
+falsepositives:
+    - Legitimate applications registering themselves to run at logon.
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1547.001

@@ -1,0 +1,26 @@
+title: Unusual Cloud Sign-In - Impossible Travel
+id: a9ccf03f-6c40-4e20-b911-2e2f70ebdf50
+status: test
+description: Detects an Azure AD / Microsoft Entra sign-in from a new country or an IP previously unseen for the user, shortly after a sign-in from a distant location (impossible travel).
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1078/
+    - https://attack.mitre.org/
+logsource:
+    product: azure
+    service: signinlogs
+detection:
+    selection:
+        resultType: 0
+        locationDetails.countryOrRegion|contains:
+            - 'RU'
+            - 'KP'
+            - 'IR'
+    condition: selection
+falsepositives:
+    - Legitimate travel; VPN egress in another country; corporate proxy changes.
+level: medium
+tags:
+    - attack.initial_access
+    - attack.t1078

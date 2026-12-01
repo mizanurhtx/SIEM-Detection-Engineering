@@ -1,0 +1,27 @@
+title: Privilege Escalation - Process Injection Indicator
+id: eb076a39-4a4a-4748-8bf1-8affceb0c74b
+status: test
+description: Detects Sysmon Event ID 8 (CreateRemoteThread) or Event ID 10 (ProcessAccess) with granted access associated with process injection, a technique used for privilege escalation and defence evasion.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1055/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: sysmon
+detection:
+    selection:
+        EventID:
+            - 8
+            - 10
+        GrantedAccess|contains:
+            - '0x1FFFFF'
+            - '0x40'
+    condition: selection
+falsepositives:
+    - Debuggers, endpoint-security agents, and legitimate software that injects into other processes.
+level: high
+tags:
+    - attack.privilege_escalation
+    - attack.t1055

@@ -1,0 +1,9 @@
+# LogScale query — sigma/suspicious-dns.yml — DNS query to suspicious domain (T1071.004)
+# Status: Generic SIEM / illustrative — verify against your LogScale tenant (not executed; no tenant available)
+
+// Generic SIEM / illustrative — verify against your LogScale tenant
+// Source: sigma/suspicious-dns.yml (T1071.004)
+// Intent: Sysmon Event ID 22 DNS queries to the example suspicious domains
+// in the synthetic dataset; in production, replace with your threat-intel list.
+EventID=22
+| QueryName=/.*(evil-example\.com|data-exfil-example\.net).*/

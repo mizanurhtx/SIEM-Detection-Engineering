@@ -1,0 +1,27 @@
+title: Scheduled Task Creation - Suspicious
+id: fc28cb0b-b2f1-401a-8bee-1a04c66cf2ae
+status: test
+description: Detects creation of a scheduled task (Event ID 4698) where the task executes from a user-writable or temporary path, or via cmd / PowerShell.
+author: Mizanur Rahman
+date: 2026-12-01
+references:
+    - https://attack.mitre.org/techniques/T1053/005/
+    - https://attack.mitre.org/
+logsource:
+    product: windows
+    service: security
+detection:
+    selection:
+        EventID: 4698
+        TaskContent|contains:
+            - '\AppData\'
+            - '\Temp\'
+            - 'powershell.exe'
+            - 'cmd.exe'
+    condition: selection
+falsepositives:
+    - Legitimate software updaters and admin scripts that register scheduled tasks.
+level: medium
+tags:
+    - attack.persistence
+    - attack.t1053.005

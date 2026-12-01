@@ -1,0 +1,8 @@
+# LogScale query — sigma/suspicious-powershell.yml — PowerShell with bypass/hidden flags (T1059.001)
+# Status: Generic SIEM / illustrative — verify against your LogScale tenant (not executed; no tenant available)
+
+// Generic SIEM / illustrative — verify against your LogScale tenant
+// Source: sigma/suspicious-powershell.yml (T1059.001)
+// Intent: PowerShell script-block events (4103/4104) containing bypass or hidden flags.
+EventID in [4103, 4104]
+| ScriptBlockText=/.*(ExecutionPolicy Bypass|WindowStyle Hidden|NoProfile|NonInteractive).*/

@@ -1,0 +1,8 @@
+# LogScale query — sigma/encoded-powershell.yml — PowerShell -EncodedCommand / FromBase64String (T1059.001)
+# Status: Generic SIEM / illustrative — verify against your LogScale tenant (not executed; no tenant available)
+
+// Generic SIEM / illustrative — verify against your LogScale tenant
+// Source: sigma/encoded-powershell.yml (T1059.001)
+// Intent: PowerShell script-block events (4104) containing encoded-command indicators.
+EventID=4104
+| ScriptBlockText=/.*(EncodedCommand|FromBase64String).*/
