@@ -1,12 +1,11 @@
-title: Unusual Cloud Sign-In - Impossible Travel
+title: Unusual Cloud Sign-In - Success from High-Risk Country
 id: a9ccf03f-6c40-4e20-b911-2e2f70ebdf50
 status: test
-description: Detects an Azure AD / Microsoft Entra sign-in from a new country or an IP previously unseen for the user, shortly after a sign-in from a distant location (impossible travel).
+description: Detects a successful Azure AD / Microsoft Entra sign-in from a country with no business presence (RU, KP, IR in this rule). This is not impossible travel — that needs two sign-ins from distant locations in a short window, which a single-event rule cannot correlate. Treat a hit as a prompt to check the user's recent sign-in history, not as proof of compromise.
 author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1078/
-    - https://attack.mitre.org/
 logsource:
     product: azure
     service: signinlogs

@@ -2,6 +2,31 @@
 
 All dates in America/Chicago. This project follows a simple date-based changelog.
 
+## [Unreleased]
+
+- Rule fixes (no new rules): `brute-force.yml` no longer requires `LogonType: 2`
+  (interactive only — it missed network and RDP brute forcing) and now states
+  its aggregation; `endpoint-tampering.yml` logsource corrected to the System
+  log and the service name to `CSFalconService`; `mfa-abuse.yml`,
+  `data-exfiltration.yml`, `suspicious-dns.yml`, and
+  `unusual-cloud-sign-in.yml` retitled so they claim only what the selection
+  actually matches; `privilege-escalation.yml` uses the standard
+  `GrantedAccess` masks 0x1010 / 0x1410 / 0x1FFFFF; `password-spraying.yml`
+  now states its aggregation; `suspicious-account-creation.yml` no longer
+  claims a change-window filter; bare `https://attack.mitre.org/` references
+  removed from all 15 rules.
+- `data-exfiltration.yml`: port 53 removed from the uncommon-port list.
+- Coverage count corrected: 14 distinct techniques across 9 tactics (was 13
+  across 8) in `mitre-coverage.md` and README §15.5; `scheduled-tasks`
+  added to the Windows Security data-source row.
+- Hunt files now link the specific MITRE technique page instead of the
+  ATT&CK home page.
+- `tools/sigma_validate.py`, `tools/validate.py`,
+  `tests/test_sigma_validate.py`, and `.github/workflows/ci.yml` added to
+  the 1.0.0 list below (they were released with 1.0.0 but omitted here).
+- Datasets: 20–24 events each (auth 24, PowerShell 20, DNS 20, process 20,
+  cloud sign-in 20).
+
 ## [1.0.0] — 2026-12-01
 
 ### Added
@@ -16,10 +41,13 @@ All dates in America/Chicago. This project follows a simple date-based changelog
   persistence via scheduled tasks, lateral movement, DNS tunnelling,
   MFA fatigue).
 - 5 synthetic JSONL datasets in `datasets/` (auth, PowerShell, DNS, process,
-  cloud sign-in), 20+ events each, with true-positive and benign events.
+  cloud sign-in), 20–24 events each, with true-positive and benign events.
 - LogScale / CQL translations and generic Splunk-style queries in `logscale/`,
   with per-query verification status.
 - MITRE ATT&CK coverage documents: `mitre-coverage.md`, `coverage-matrix.md`.
 - Structural test suite `tests/test_detections.py` and `tests/TESTING.md`.
+- Sigma validator `tools/sigma_validate.py`, dataset validator
+  `tools/validate.py`, validator tests `tests/test_sigma_validate.py`,
+  and CI workflow `.github/workflows/ci.yml`.
 - Project documentation: `README.md`, `SOURCES.md`, `SECURITY.md`,
   `CONTRIBUTING.md`, `LICENSE` (MIT).

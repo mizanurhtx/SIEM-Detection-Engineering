@@ -1,12 +1,11 @@
 title: Suspicious Account Creation
 id: 5230020c-8888-486c-8bc1-b5e1a79ecba7
 status: test
-description: Detects creation of a new local user account (Event ID 4720) outside change windows, or an account added to a privileged group (Event ID 4732).
+description: Detects creation of a new local user account (Event ID 4720) or an account added to a privileged group (Event ID 4732). Change-window filtering is a deployment-time allow-list, not something this rule expresses.
 author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1136/
-    - https://attack.mitre.org/
 logsource:
     product: windows
     service: security

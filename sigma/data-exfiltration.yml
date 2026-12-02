@@ -1,12 +1,11 @@
-title: Data Exfiltration - Large Outbound Transfer to External Host
+title: Data Exfiltration - Outbound Connection to External Host on Uncommon Port
 id: 62a93b1d-5985-4429-82a6-1548963d7d9c
 status: test
-description: Detects a process making a network connection (Sysmon Event ID 3) to an external IP on an uncommon port with a large volume of data, consistent with exfiltration over an alternative protocol.
+description: Detects a process making a network connection (Sysmon Event ID 3) to an external IP on an uncommon port, consistent with exfiltration over an alternative protocol. This rule does not measure transfer volume — add a byte-count aggregation in the SIEM if you need to tell a large transfer from a small one.
 author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1048/
-    - https://attack.mitre.org/
 logsource:
     product: windows
     service: sysmon
@@ -16,11 +15,10 @@ detection:
         DestinationPort:
             - 4444
             - 8443
-            - 53
         DestinationIp|startswith: '203.0.113.'
     condition: selection
 falsepositives:
-    - Legitimate cloud backup / sync tools uploading large files to external hosts.
+    - Legitimate cloud backup / sync tools connecting to external hosts on non-standard ports.
 level: high
 tags:
     - attack.exfiltration

@@ -17,7 +17,7 @@ validated in a live SIEM (see README §15 and `tests/TESTING.md`).
 | Initial Access | T1078 Valid Accounts | 1 |
 | Defense Evasion | T1562.001 Impair Defenses: Disable or Modify Tools | 1 |
 
-**Total: 13 distinct techniques across 8 tactics, covered by 15 rules.**
+**Total: 14 distinct techniques across 9 tactics, covered by 15 rules.**
 (T1059.001 is covered by two rules — suspicious PowerShell and encoded
 PowerShell — because the observable differs even though the technique is the same.)
 
@@ -25,7 +25,7 @@ PowerShell — because the observable differs even though the technique is the s
 
 | Data source | Rules that need it |
 |---|---|
-| Windows Security log (4624, 4625, 4698, 4720, 4732) | brute-force, password-spraying, lateral-movement, suspicious-account-creation |
+| Windows Security log (4624, 4625, 4698, 4720, 4732) | brute-force, password-spraying, lateral-movement, scheduled-tasks, suspicious-account-creation |
 | PowerShell operational log (4103, 4104) | suspicious-powershell, encoded-powershell |
 | Sysmon (Event IDs 1, 3, 8, 10, 13, 22) | unusual-process-execution, privilege-escalation, persistence, suspicious-dns, data-exfiltration |
 | Windows System log (7036, 7045) | endpoint-tampering |

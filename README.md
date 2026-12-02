@@ -177,6 +177,10 @@ SIEM-Detection-Engineering/
 ├── tools/
 │   ├── sigma_validate.py
 │   └── validate.py
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+├── .gitignore
 ├── requirements-dev.txt
 └── tests/
     ├── test_detections.py
@@ -354,7 +358,7 @@ What the tests check (and what they do **not** check):
 4. **Synthetic datasets are small and stylised.** 20–24 events per file cannot
    measure false-positive rates or detection precision. They validate structure
    and logic, not production fidelity.
-5. **Coverage is partial.** 15 rules cover 13 distinct ATT&CK techniques.
+5. **Coverage is partial.** 15 rules cover 14 distinct ATT&CK techniques (12 base techniques) across 9 tactics.
    Many techniques (e.g. credential dumping, Kerberoasting, cloud persistence)
    are not covered — see `mitre-coverage.md` for the gaps.
 6. **Status is `test` on every rule.** No rule has been through a production

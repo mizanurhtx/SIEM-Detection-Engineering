@@ -1,15 +1,14 @@
 title: Endpoint Tampering - Security Tool Disabled
 id: 58b3cd88-2e23-49f2-af43-a7542ea80eff
 status: test
-description: Detects stopping or disabling of a security service (Event ID 7045 / 7036) or modification of Windows Defender settings, consistent with defence evasion / endpoint tampering.
+description: Detects stopping or disabling of a security service (System log Event IDs 7045 / 7036), consistent with defence evasion / endpoint tampering.
 author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1562/001/
-    - https://attack.mitre.org/
 logsource:
     product: windows
-    service: security
+    service: system
 detection:
     selection:
         EventID:
@@ -18,7 +17,7 @@ detection:
         ServiceName|contains:
             - 'WinDefend'
             - 'Sense'
-            - 'CrowdStrike'
+            - 'CSFalconService'
     condition: selection
 falsepositives:
     - Legitimate endpoint-agent upgrades and authorised maintenance windows.

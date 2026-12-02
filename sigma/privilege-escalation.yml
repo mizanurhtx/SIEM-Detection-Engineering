@@ -6,7 +6,6 @@ author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1055/
-    - https://attack.mitre.org/
 logsource:
     product: windows
     service: sysmon
@@ -16,8 +15,9 @@ detection:
             - 8
             - 10
         GrantedAccess|contains:
+            - '0x1010'
+            - '0x1410'
             - '0x1FFFFF'
-            - '0x40'
     condition: selection
 falsepositives:
     - Debuggers, endpoint-security agents, and legitimate software that injects into other processes.

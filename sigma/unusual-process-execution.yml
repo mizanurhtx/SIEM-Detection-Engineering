@@ -6,7 +6,6 @@ author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1059/003/
-    - https://attack.mitre.org/
 logsource:
     product: windows
     service: sysmon

@@ -1,12 +1,11 @@
-title: Suspicious DNS - Long or High-Entropy Query
+title: Suspicious DNS - Query to Known-Bad Domain
 id: 65ffba46-387c-452c-97fc-89d1c367c240
 status: test
-description: Detects DNS queries (Sysmon Event ID 22) to domains with unusually long labels or to newly observed suspicious domains, consistent with DNS tunnelling / C2.
+description: Detects DNS queries (Sysmon Event ID 22) to domains on the watchlist. In the synthetic dataset the suspicious queries are long-label subdomains of the two example domains, but this rule matches on the domain, not on label length — a production version should add a label-length check for tunnelling that uses fresh domains.
 author: Mizanur Rahman
 date: 2026-12-01
 references:
     - https://attack.mitre.org/techniques/T1071/004/
-    - https://attack.mitre.org/
 logsource:
     product: windows
     service: sysmon
