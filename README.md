@@ -177,6 +177,10 @@ SIEM-Detection-Engineering/
 ├── tools/
 │   ├── sigma_validate.py
 │   └── validate.py
+├── docs/
+│   └── images/
+│       ├── coverage.png  # §6 architecture diagram, rendered from Mermaid
+│       └── tests.png     # validate.py + test_detections.py + pytest output (real run)
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
@@ -270,11 +274,27 @@ for each hunt, and `logscale/logscale-queries.md` for the LogScale translations.
 
 ## 12. Screenshots / Diagrams
 
-There are no screenshots — no live SIEM tenant was available to screenshot.
-The architecture and detection-flow diagrams in §6 (Mermaid) are the visual
-documentation for this project. A future version deployed to a real tenant
-should add screenshots of a triggered alert and of the coverage dashboard
-(see §16 Future Roadmap).
+There are no screenshots of a live SIEM — no live SIEM tenant was available
+to screenshot. The images below are renders of things that do exist in this
+repo: the §6 architecture diagram (Mermaid, rendered to PNG) and real
+validation output captured 2026-12-01. A future version deployed to a real
+tenant should add screenshots of a triggered alert and of the coverage
+dashboard (see §16 Future Roadmap).
+
+### Technical architecture (§6)
+
+![Technical architecture — synthetic logs to Sigma rules, queries, hunts and tests](docs/images/coverage.png)
+
+*Rendered verbatim from the Mermaid diagram in §6.*
+
+### Validation output (real run)
+
+![validate.py, test_detections.py and pytest output](docs/images/tests.png)
+
+*`python tools/validate.py` (15/15 Sigma rules, 5/5 datasets),
+`python tests/test_detections.py` (all structural tests passed) and
+`python -m pytest tests/test_sigma_validate.py -q` (7 passed), run
+2026-12-01. This validates structure only — no SIEM execution.*
 
 ## 13. Testing Instructions
 
