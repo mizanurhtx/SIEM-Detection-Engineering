@@ -238,6 +238,12 @@ substring check for the DNS rule: `evilexample.com` does not contain
 `evil-example.com`. Case 9 is the field check for the sign-in rule: the
 country alone is not enough; the sign-in must have succeeded.
 
+Note: `tests/test_detections.py` (the count test) now matches DNS more
+strictly than the rule — exact domain or subdomain only — after CodeQL
+flagged the bare substring check (`py/incomplete-url-substring-sanitization`).
+The rule and the demo runner keep Sigma's `contains` semantics, and the
+count is unchanged at 6/20.
+
 ## 6. Sigma CLI conversion (pySigma, Splunk backend)
 
 The three demonstrated rules convert cleanly with the Sigma CLI. This
