@@ -106,8 +106,17 @@ def test_dataset_match_counts():
     print(f"PASS: powershell suspicious/encoded = {len(suspicious)}")
 
     dns = load_dataset("dns.log.jsonl")
-    bad_dns = [e for e in dns if "evil-example.com" in str(e.get("query_name", "")) or
-               "data-exfil-example.net" in str(e.get("query_name", ""))]
+    # Stricter than the Sigma rule's `QueryName|contains`: a query matches
+    # only if it is exactly a watchlisted domain or a subdomain of it.
+    # Under `contains`, `not-evil-example.com.evil.com` would match; here it
+    # must not. (CodeQL flagged the bare substring check as
+    # py/incomplete-url-substring-sanitization; this form also keeps the
+    # count identical on this dataset: 6/20.)
+    bad_domains = ("evil-example.com", "data-exfil-example.net")
+    def _is_bad_domain(query):
+        q = str(query).lower()
+        return any(q == d or q.endswith("." + d) for d in bad_domains)
+    bad_dns = [e for e in dns if _is_bad_domain(e.get("query_name", ""))]
     assert len(bad_dns) >= 6, f"dns: expected >=6 suspicious queries, got {len(bad_dns)}"
     print(f"PASS: dns suspicious queries = {len(bad_dns)}")
 

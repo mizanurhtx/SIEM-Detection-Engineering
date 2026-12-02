@@ -4,6 +4,23 @@ All dates in America/Chicago. This project follows a simple date-based changelog
 
 ## [Unreleased]
 
+- Detection validation (2026-12-01): three rules demonstrated end-to-end
+  against synthetic events — Encoded PowerShell (3/20 match), Suspicious
+  DNS (6/20), Unusual Cloud Sign-In (3/20) — with 9/9 negative events
+  correctly producing no alert; see
+  `docs/demonstrations/detection-validation.md` (runner
+  `tools/demo_detection.py`, negatives
+  `docs/demonstrations/negative-events.jsonl`). All three demo rules also
+  convert cleanly with the Sigma CLI (pySigma 2.2.0, Splunk backend
+  3.0.1). Static validation only — no SIEM execution.
+- Documented defect, rule logic unchanged: `brute-force.yml` and
+  `password-spraying.yml` use a bare `EventID: 4625` condition that fires
+  on every single failed logon, although both descriptions require an
+  aggregation (>10); measured against the dataset, the heaviest patterns
+  are 4 distinct accounts and 8 failures for one account in 5 minutes, so
+  the dataset cannot validate a corrected condition yet. Fix (count
+  aggregation + synthetic burst dataset) recorded as follow-up.
+- README: new "Detection Validation" section linking the demonstration.
 - Rule fixes (no new rules): `brute-force.yml` no longer requires `LogonType: 2`
   (interactive only — it missed network and RDP brute forcing) and now states
   its aggregation; `endpoint-tampering.yml` logsource corrected to the System

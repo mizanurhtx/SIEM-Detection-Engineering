@@ -342,6 +342,45 @@ What the tests check (and what they do **not** check):
 | Rule fires in a live SIEM (Sigma backend conversion + execution) | **Not tested — no SIEM tenant** |
 | Alert fidelity / false-positive rate in production | **Not tested — no production data** |
 
+## Detection Validation
+
+Three rules are demonstrated end-to-end against the synthetic datasets,
+with real commands and real output, in
+[`docs/demonstrations/detection-validation.md`](docs/demonstrations/detection-validation.md)
+(runner: `tools/demo_detection.py`; negative events:
+`docs/demonstrations/negative-events.jsonl`):
+
+- **Encoded PowerShell Command** (`sigma/encoded-powershell.yml`,
+  T1059.001) — 3 of 20 PowerShell events match; a near-miss event that
+  matches the flag-based rule instead correctly does not match this one.
+- **Suspicious DNS - Query to Known-Bad Domain**
+  (`sigma/suspicious-dns.yml`, T1071.004) — 6 of 20 DNS events match;
+  no benign event matches.
+- **Unusual Cloud Sign-In - Success from High-Risk Country**
+  (`sigma/unusual-cloud-sign-in.yml`, T1078) — 3 of 20 sign-ins match;
+  a failed sign-in from RU correctly does not match (the rule requires a
+  success).
+- **Negative tests: 9 of 9 benign events correctly produced no alert.**
+- The three rules also convert cleanly with the Sigma CLI
+  (pySigma 2.2.0, Splunk backend 3.0.1) to Splunk SPL.
+
+This is **static validation, not SIEM execution**: the demo runner
+re-implements each rule's selection logic in Python against synthetic
+events. No rule was executed in CrowdStrike Falcon LogScale, Splunk,
+Sentinel, or any other SIEM — the LogScale CQL in `logscale/` is
+illustrative and was never run against a real tenant.
+
+One genuine defect is documented in the demonstration file and left
+unfixed with the reason stated: `sigma/brute-force.yml` and
+`sigma/password-spraying.yml` use a bare `EventID: 4625` condition that
+fires on every single failed logon, although both rules' own descriptions
+require an aggregation (>10 failures for one account, >10 distinct
+accounts from one source, each in 5 minutes). The dataset was measured
+against those thresholds (heaviest pattern: 4 distinct accounts and 8
+failures for one account in 5 minutes) and cannot validate a corrected
+condition yet, so the fix — count aggregation plus a synthetic burst
+dataset — is recorded as follow-up work, not claimed as done.
+
 ## 14. Security Considerations
 
 - **Synthetic data only.** All IPs are TEST-NET (`203.0.113.0/24`, RFC 5737)
