@@ -5,13 +5,26 @@ Verification date: 2026-12-01.
 ## How to Run
 
 ```bash
-# Full run (requires PyYAML and pytest for the pytest path)
-pip install pyyaml pytest
-python3 -m pytest tests/test_detections.py -v
+# Recommended: virtual environment (system pip is externally managed,
+# PEP 668 — a venv works fine)
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt   # pytest + PyYAML
+.venv/bin/python -m pytest tests/ -q
 
 # Or without pytest (stdlib only, plus PyYAML for the Sigma checks):
 python3 tests/test_detections.py
 ```
+
+## Sigma Validator
+
+`tools/sigma_validate.py` validates each rule file individually: required
+fields, UUID id, status, level, log source product, detection selection
+and condition, and `attack.*` tag format — with a cross-check that every
+technique tag (`attack.tNNNN[.SSS]`) has a matching MITRE reference URL
+in the rule. Its tests live in `tests/test_sigma_validate.py` (7 tests).
+Last run (2026-12-01): `15/15 Sigma rules passed`; full suite
+`10 passed` (7 validator tests + 3 structural tests in
+`tests/test_detections.py`).
 
 ## Honest Classification
 
@@ -58,7 +71,8 @@ All structural tests PASSED (validates structure, NOT SIEM execution)
 
 All 15 Sigma files also validated individually with
 `yaml.safe_load`, and all 5 datasets validated with `json.loads` per line.
-pytest was **not** available in this environment (no `pytest` module;
-`pip install pytest` is blocked by the externally-managed Python
-environment, PEP 668), so the plain-`python3` path was used — the test
-file is written to work both ways.
+pytest is available through a virtual environment
+(`python3 -m venv .venv && .venv/bin/pip install -r requirements-dev.txt`);
+system-wide `pip install` is blocked by the externally-managed Python
+environment (PEP 668), which is why the plain-`python3` path is also
+kept — the test file is written to work both ways.

@@ -1,5 +1,7 @@
 # SIEM Detection Engineering
 
+[![CI](https://github.com/mizanurhtx/SIEM-Detection-Engineering/actions/workflows/ci.yml/badge.svg)](https://github.com/mizanurhtx/SIEM-Detection-Engineering/actions/workflows/ci.yml)
+
 ## 1. Title
 
 **SIEM Detection Engineering** — a portfolio project by Mizanur Rahman demonstrating
@@ -89,6 +91,23 @@ flowchart LR
     Log[Windows / Sysmon / Entra log] --> Parse[Parse & normalise] --> Match[Sigma selection + condition] --> Alert[Alert with severity] --> Triage[Analyst triage / hunt]
 ```
 
+Full detection pipeline, from log source to feedback:
+
+```mermaid
+flowchart TD
+    A[Log sources<br/>Windows Security, Sysmon, Entra sign-in logs] --> B[Normalise<br/>Synthetic JSONL in datasets/]
+    B --> C[Sigma rules<br/>sigma/*.yml — selection + condition]
+    C --> D{Match?}
+    D -->|Yes| E[Alert<br/>level: low / medium / high]
+    D -->|No| F[Benign — no alert]
+    E --> G[Triage<br/>False positives listed per rule]
+    G --> H[Hunt<br/>hunts/*.md for behaviour the rules miss]
+    H --> I[New or tuned rule]
+    I --> C
+    C --> J[Coverage<br/>mitre-coverage.md, coverage-matrix.md]
+    C --> K[Validate<br/>tools/sigma_validate.py + tests/]
+```
+
 The Sigma rules are the source of truth. Queries in `logscale/` are translations
 of the same selections for a SIEM; hunts in `hunts/` use the same data sources
 to look for behaviour the rules may have missed.
@@ -101,7 +120,7 @@ to look for behaviour the rules may have missed.
 | Query language | CrowdStrike LogScale CQL | Translated from Sigma; not executed — no tenant available |
 | Generic queries | Splunk-style SPL / pseudo-SQL | Labelled as illustrative |
 | Datasets | JSON Lines (JSONL) | Synthetic, 2026-11-30 timestamps |
-| Tests | Python 3 stdlib + pytest (if available) | `tests/test_detections.py` |
+| Tests | Python 3 stdlib + pytest (if available) | `tests/test_detections.py`, `tests/test_sigma_validate.py`, `tools/sigma_validate.py` |
 | Validation | `python3 -c "yaml.safe_load(...)"` / `json.loads` | PyYAML required for the Sigma checks |
 | Documentation | Markdown + Mermaid | This README, `mitre-coverage.md`, `coverage-matrix.md` |
 
@@ -155,27 +174,29 @@ SIEM-Detection-Engineering/
 │   ├── dns.log.jsonl
 │   ├── process.log.jsonl
 │   └── cloud-signin.log.jsonl
+├── tools/
+│   ├── sigma_validate.py
+│   └── validate.py
+├── requirements-dev.txt
 └── tests/
     ├── test_detections.py
+    ├── test_sigma_validate.py
     └── TESTING.md
 ```
 
 ## 9. Installation
 
 No installation is required to read the rules or hunts. To run the validation
-tests:
+tests, use a virtual environment (system `pip install` is blocked on
+externally-managed Python installs — a venv works):
 
 ```bash
 # Python 3.8+ required
 python3 --version
-
-# PyYAML is required for the Sigma checks (tests fall back gracefully if absent,
-# but the YAML checks are then skipped — install it for full validation)
-pip install pyyaml pytest
-
-# Clone / copy this folder, then:
 cd SIEM-Detection-Engineering
-python3 -m pytest tests/test_detections.py -v
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt   # pytest + PyYAML
+.venv/bin/python -m pytest tests/ -q
 # or without pytest:
 python3 tests/test_detections.py
 ```
@@ -256,9 +277,32 @@ should add screenshots of a triggered alert and of the coverage dashboard
 See `tests/TESTING.md` for the full testing statement. Summary:
 
 ```bash
-python3 -m pytest tests/test_detections.py -v
+.venv/bin/python -m pytest tests/ -q
 # or
 python3 tests/test_detections.py
+```
+
+**Sigma validator.** `tools/sigma_validate.py` checks each rule's required
+fields, UUID, level, log source, detection selection/condition, and that
+every `attack.*` tag is well-formed with a matching MITRE reference URL.
+Run it directly, or through the pytest suite (`tests/test_sigma_validate.py`):
+
+```bash
+.venv/bin/python tools/sigma_validate.py
+```
+
+Last run (2026-12-01): `15/15 Sigma rules passed`, pytest `10 passed`
+(7 validator tests + the 3 pre-existing structural tests).
+
+**Continuous Integration.** Every push and pull request runs
+`.github/workflows/ci.yml`: it installs PyYAML and runs
+`tools/validate.py` (all 15 Sigma rules parse as YAML with the required
+fields and unique UUIDs; all 5 datasets parse as JSONL with at least 20
+events and both true-positive and benign labels) followed by
+`tests/test_detections.py`. Run the validator locally with:
+
+```bash
+python tools/validate.py
 ```
 
 What the tests check (and what they do **not** check):
@@ -325,7 +369,9 @@ What the tests check (and what they do **not** check):
 - [ ] Expand coverage: credential dumping (T1003), Kerberoasting (T1558.003),
       cloud persistence, and container / Kubernetes detections.
 - [ ] Add aggregation (`count` / timeframe) conditions to the count-based rules.
-- [ ] Add a CI workflow that validates YAML + JSONL on every commit.
+- [x] Add a CI workflow that validates YAML + JSONL on every commit —
+      done 2026-12-01 (`.github/workflows/ci.yml` runs `tools/validate.py`
+      and `tests/test_detections.py`).
 - [ ] Add screenshots of triggered alerts once a tenant is available.
 - [ ] Grow synthetic datasets to 500+ events with realistic benign noise.
 
@@ -339,3 +385,50 @@ LogScale public documentation.
 ## 18. License
 
 MIT License — see `LICENSE`. Copyright 2026 Mizanur Rahman.
+
+## Run it — Sigma validator
+
+`tools/sigma_validate.py` validates the rules in `sigma/` — required
+fields, UUID ids, log source, detection selection/condition, and ATT&CK
+tag format with a matching MITRE reference URL for each technique tag.
+It needs PyYAML (`pip install pyyaml` in the venv).
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+.venv/bin/python tools/sigma_validate.py
+```
+
+Real output from this repository (2026-12-01):
+
+```text
+OK   brute-force.yml
+OK   data-exfiltration.yml
+OK   encoded-powershell.yml
+OK   endpoint-tampering.yml
+OK   lateral-movement.yml
+OK   mfa-abuse.yml
+OK   password-spraying.yml
+OK   persistence.yml
+OK   privilege-escalation.yml
+OK   scheduled-tasks.yml
+OK   suspicious-account-creation.yml
+OK   suspicious-dns.yml
+OK   suspicious-powershell.yml
+OK   unusual-cloud-sign-in.yml
+OK   unusual-process-execution.yml
+15/15 Sigma rules passed
+```
+
+Exit code 0 when all pass, 1 when any rule fails. Check a single rule:
+
+```bash
+.venv/bin/python tools/sigma_validate.py sigma/brute-force.yml
+```
+
+To run the validator's own tests:
+
+```bash
+.venv/bin/python -m pytest tests/test_sigma_validate.py -q
+# 7 passed
+```
