@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [main]
   pull_request:
@@ -13,15 +14,22 @@ jobs:
   validate:
     name: CI
     runs-on: ubuntu-latest
+    timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
       - name: Install dependencies
         run: pip install -r requirements-dev.txt
       - name: Validate Sigma rules and datasets
         run: python tools/validate.py
+      - name: Check quiet and alerting authentication windows
+        run: |
+          python tools/replay_auth.py --expect 0
+          python tools/replay_auth.py datasets/controls/threshold.jsonl --expect 1
       - name: Run detection tests
         run: python tests/test_detections.py
       - name: Run tests

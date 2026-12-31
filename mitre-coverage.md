@@ -7,7 +7,7 @@ validated in a live SIEM (see README §15 and `tests/TESTING.md`).
 
 | Tactic | Techniques covered | Rules |
 |---|---|---|
-| Credential Access | T1110.001 Brute Force, T1110.003 Password Spraying, T1111 Multi-Factor Authentication Interception | 3 |
+| Credential Access | T1110.001 Brute Force, T1110.003 Password Spraying, T1621 Multi-Factor Authentication Request Generation | 3 |
 | Execution | T1059.001 PowerShell, T1059.003 Windows Command Shell | 3 |
 | Privilege Escalation | T1055 Process Injection | 1 |
 | Persistence | T1053.005 Scheduled Task/Job, T1547.001 Registry Run Keys / Startup Folder, T1136 Create Account | 3 |

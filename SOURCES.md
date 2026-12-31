@@ -26,7 +26,7 @@ Each entry states what claim in this project it supports.
 - **Title:** MITRE ATT&CK — Enterprise Techniques
 - **Publisher:** The MITRE Corporation
 - **URL:** <https://attack.mitre.org/>
-- **Section used:** Technique pages T1110.001, T1110.003, T1059.001, T1059.003, T1055, T1547.001, T1053.005, T1021.001, T1071.004, T1048, T1078, T1111, T1136, T1562.001 (each rule links its own technique page).
+- **Section used:** Technique pages T1110.001, T1110.003, T1059.001, T1059.003, T1055, T1547.001, T1053.005, T1021.001, T1071.004, T1048, T1078, T1621, T1136, T1562.001 (each rule links its own technique page).
 - **Access date:** 2026-12-01
 - **Supports:** Every technique ID, tactic mapping, and `attack.*` tag in `sigma/`, `mitre-coverage.md`, and `coverage-matrix.md`.
 
