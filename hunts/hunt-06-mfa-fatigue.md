@@ -1,6 +1,6 @@
 # Threat Hunt: MFA Fatigue (Push Bombing)
 
-**MITRE ATT&CK:** T1111 — <https://attack.mitre.org/techniques/T1111/>
+**MITRE ATT&CK:** T1621 — <https://attack.mitre.org/techniques/T1621/>
 **Author:** Mizanur Rahman | **Date:** 2026-12-01 | **Status:** test (not executed in a live SIEM)
 
 ## Hypothesis
@@ -9,7 +9,7 @@ An adversary who has a victim's password is bombarding them with MFA push notifi
 
 ## Adversary Behaviour
 
-Multi-factor authentication interception / fatigue (T1111) shows as many MFA failures or denied pushes for one user in a short window, followed by a successful sign-in from an unusual IP or location.
+Investigate repeated MFA prompts as a possible sign of Multi-Factor Authentication Request Generation (T1621). Failures alone do not establish that a push was sent or that the account was compromised. Verify the authentication method, prompt records, sign-in context and user report.
 
 ## Data Requirements
 
@@ -22,8 +22,9 @@ Multi-factor authentication interception / fatigue (T1111) shows as many MFA fai
 Generic Splunk-style (illustrative):
 
 ```text
-index=entra resultType=500121
-| stats count as mfa_failures by userPrincipalName, ipAddress
+index=entra resultType=500121 authenticationRequirement=multiFactorAuthentication
+| sort 0 + _time
+| streamstats time_window=10m count as mfa_failures by userPrincipalName
 | where mfa_failures > 5
 | sort -mfa_failures
 ```

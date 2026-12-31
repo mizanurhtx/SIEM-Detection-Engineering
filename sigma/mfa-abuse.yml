@@ -5,7 +5,7 @@ description: Detects individual MFA failures (result type 500121) for a user. Th
 author: Mizanur Rahman
 date: 2026-12-01
 references:
-    - https://attack.mitre.org/techniques/T1111/
+    - https://attack.mitre.org/techniques/T1621/
 logsource:
     product: azure
     service: signinlogs
@@ -19,4 +19,4 @@ falsepositives:
 level: high
 tags:
     - attack.credential_access
-    - attack.t1111
+    - attack.t1621
